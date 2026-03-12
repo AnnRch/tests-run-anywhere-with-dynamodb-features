@@ -7,14 +7,14 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 import java.util.List;
 
-@Service
+//@Service
 public class TrainingService extends AbstractService<Training> {
-    private final TrainingDao dao;
+//    private final TrainingDao dao;
 
 
     public TrainingService(TrainingDao dao) {
         super(dao);
-        this.dao = dao;
+//        this.dao = dao;
     }
 
     @Transactional(readOnly = true)
@@ -23,7 +23,8 @@ public class TrainingService extends AbstractService<Training> {
                                                    LocalDate to,
                                                    String trainerName,
                                                    String trainingType) {
-        return dao.findByCriteriaForTrainee(traineeUsername, from, to, trainerName, trainingType);
+//        return dao.findByCriteriaForTrainee(traineeUsername, from, to, trainerName, trainingType);
+        return null;
     }
 
     @Transactional(readOnly = true)
@@ -31,7 +32,8 @@ public class TrainingService extends AbstractService<Training> {
                                                    LocalDate from,
                                                    LocalDate to,
                                                    String traineeName) {
-        return dao.findByCriteriaForTrainer(trainerUsername, from, to, traineeName);
+//        return dao.findByCriteriaForTrainer(trainerUsername, from, to, traineeName);
+        return null;
     }
 
     @Transactional
@@ -40,10 +42,11 @@ public class TrainingService extends AbstractService<Training> {
     }
 
     public int getDurationByTrainerAndDate(String trainerUsername, LocalDate from) {
-        List<Training> trainings = dao.findByCriteriaForTrainer(trainerUsername, from, null, null);
-        return trainings.stream()
-                .mapToInt(Training::getTrainingDuration)
-                .sum();
+//        List<Training> trainings = dao.findByCriteriaForTrainer(trainerUsername, from, null, null);
+//        return trainings.stream()
+//                .mapToInt(Training::getTrainingDuration)
+//                .sum();
+        return 0;
     }
 }
 

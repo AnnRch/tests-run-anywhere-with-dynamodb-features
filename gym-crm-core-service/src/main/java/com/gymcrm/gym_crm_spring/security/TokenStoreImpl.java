@@ -8,22 +8,24 @@ import java.time.Instant;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-@Component
+//@Component
 public class TokenStoreImpl implements TokenStore {
 
-    private final JwtTokenProvider jwtTokenProvider;
+//    private final JwtTokenProvider jwtTokenProvider;
     private final Map<String, Long> blacklisted = new ConcurrentHashMap<>();
 
     @Value("${jwt.blacklist.expiry:3600000}")
     private long blacklistExpiryMs;
 
     public TokenStoreImpl(JwtTokenProvider jwtTokenProvider) {
-        this.jwtTokenProvider = jwtTokenProvider;
+//        this.jwtTokenProvider = jwtTokenProvider;
+
     }
 
     @Override
     public String createToken(UserDetails userDetails) {
-        return jwtTokenProvider.generateToken(userDetails);
+//        return jwtTokenProvider.generateToken(userDetails);
+        return null;
     }
 
     @Override
@@ -39,6 +41,7 @@ public class TokenStoreImpl implements TokenStore {
             return false;
         }
         blacklisted.remove(token);
-        return jwtTokenProvider.validateToken(token, userDetails);
+//        return jwtTokenProvider.validateToken(token, userDetails);
+        return false;
     }
 }

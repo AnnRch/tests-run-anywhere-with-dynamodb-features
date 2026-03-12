@@ -20,117 +20,126 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-@Service
+//@Service
 public class TrainerService extends AbstractService<Trainer> {
-    private final TrainerDao dao;
-    private final TraineeService traineeService;
+//    private final TrainerDao dao;
+//    private final TraineeService traineeService;
 
     public TrainerService(TrainerDao dao, TraineeService traineeService) {
         super(dao);
-        this.dao = dao;
-        this.traineeService = traineeService;
+//        this.dao = dao;
+//        this.traineeService = traineeService;
     }
 
     @Transactional(readOnly = true)
     public Optional<Trainer> findByUsername(String username) {
-        return dao.findByUsername(username);
+
+//        return dao.findByUsername(username);
+        return Optional.empty();
     }
 
     @Transactional(readOnly = true)
     public List<Trainer> findNotAssignedToTrainee(UUID traineeId) {
-        return dao.findNotAssignedToTrainee(traineeId);
+
+//        return dao.findNotAssignedToTrainee(traineeId);
+        return null;
     }
 
     @Transactional(readOnly = true)
     public boolean existsByFirstAndLastName(String firstName, String lastName) {
-        return dao.findByFirstAndLastName(firstName, lastName).isPresent();
+//        return dao.findByFirstAndLastName(firstName, lastName).isPresent();
+        return false;
     }
 
     @Transactional(readOnly = true)
     public TrainerProfileResponse getProfile(String username) {
-        var trainer = dao.findByUsername(username)
-                .orElseThrow(() -> new TrainerNotFoundException(username));
-
-        var user = trainer.getUser();
-
-        var trainees = trainer.getAssignedTrainees().stream()
-                .map(trainee -> new TraineeShortResponse(
-                        trainee.getUser().getUsername(),
-                        trainee.getUser().getFirstName(),
-                        trainee.getUser().getLastName()
-                ))
-                .collect(Collectors.toList());
-
-        return new TrainerProfileResponse(
-                user.getUsername(),
-                user.getFirstName(),
-                user.getLastName(),
-                trainer.getSpecialization().getTrainingTypeName(),
-                Boolean.TRUE.equals(user.getActive()),
-                trainees
-        );
+//        var trainer = dao.findByUsername(username)
+//                .orElseThrow(() -> new TrainerNotFoundException(username));
+//
+//        var user = trainer.getUser();
+//
+//        var trainees = trainer.getAssignedTrainees().stream()
+//                .map(trainee -> new TraineeShortResponse(
+//                        trainee.getUser().getUsername(),
+//                        trainee.getUser().getFirstName(),
+//                        trainee.getUser().getLastName()
+//                ))
+//                .collect(Collectors.toList());
+//
+//        return new TrainerProfileResponse(
+//                user.getUsername(),
+//                user.getFirstName(),
+//                user.getLastName(),
+//                trainer.getSpecialization().getTrainingTypeName(),
+//                Boolean.TRUE.equals(user.getActive()),
+//                trainees
+//        );
+        return null;
     }
 
     @Transactional
     public TrainerProfileUpdateResponse updateProfile(TrainerProfileUpdateRequest request) {
-        var trainer = dao.findByUsername(request.username())
-                .orElseThrow(() -> new TrainerNotFoundException(request.username()));
-
-        var user = trainer.getUser();
-
-        user.setFirstName(request.firstName());
-        user.setLastName(request.lastName());
-        user.setActive(request.isActive());
-
-        dao.save(trainer);
-
-        var trainees = trainer.getAssignedTrainees().stream()
-                .map(trainee -> new TraineeShortResponse(
-                        trainee.getUser().getUsername(),
-                        trainee.getUser().getFirstName(),
-                        trainee.getUser().getLastName()
-                ))
-                .toList();
-
-        return new TrainerProfileUpdateResponse(
-                user.getUsername(),
-                user.getFirstName(),
-                user.getLastName(),
-                trainer.getSpecialization().getTrainingTypeName(),
-                Boolean.TRUE.equals(user.getActive()),
-                trainees
-        );
+//        var trainer = dao.findByUsername(request.username())
+//                .orElseThrow(() -> new TrainerNotFoundException(request.username()));
+//
+//        var user = trainer.getUser();
+//
+//        user.setFirstName(request.firstName());
+//        user.setLastName(request.lastName());
+//        user.setActive(request.isActive());
+//
+//        dao.save(trainer);
+//
+//        var trainees = trainer.getAssignedTrainees().stream()
+//                .map(trainee -> new TraineeShortResponse(
+//                        trainee.getUser().getUsername(),
+//                        trainee.getUser().getFirstName(),
+//                        trainee.getUser().getLastName()
+//                ))
+//                .toList();
+//
+//        return new TrainerProfileUpdateResponse(
+//                user.getUsername(),
+//                user.getFirstName(),
+//                user.getLastName(),
+//                trainer.getSpecialization().getTrainingTypeName(),
+//                Boolean.TRUE.equals(user.getActive()),
+//                trainees
+//        );
+        return null;
     }
 
     @Transactional(readOnly = true)
     public List<TrainerShortResponse> getNotAssignedActiveTrainers(String traineeUsername) {
-        Trainee trainee = traineeService.findByUsername(traineeUsername)
-                .orElseThrow(() -> new TraineeNotFoundException(traineeUsername));
-
-        UUID traineeId = trainee.getId();
-
-        return dao.findNotAssignedToTrainee(traineeId).stream()
-                .filter(trainer -> Boolean.TRUE.equals(trainer.getUser().getActive()))
-                .map(trainer -> new TrainerShortResponse(
-                        trainer.getUser().getUsername(),
-                        trainer.getUser().getFirstName(),
-                        trainer.getUser().getLastName(),
-                        trainer.getSpecialization().getTrainingTypeName()
-                ))
-                .collect(Collectors.toList());
+//        Trainee trainee = traineeService.findByUsername(traineeUsername)
+//                .orElseThrow(() -> new TraineeNotFoundException(traineeUsername));
+//
+//        UUID traineeId = trainee.getId();
+//
+//        return dao.findNotAssignedToTrainee(traineeId).stream()
+//                .filter(trainer -> Boolean.TRUE.equals(trainer.getUser().getActive()))
+//                .map(trainer -> new TrainerShortResponse(
+//                        trainer.getUser().getUsername(),
+//                        trainer.getUser().getFirstName(),
+//                        trainer.getUser().getLastName(),
+//                        trainer.getSpecialization().getTrainingTypeName()
+//                ))
+//                .collect(Collectors.toList());
+        return null;
     }
 
     @Transactional
     public void updateActivationStatus(String username, boolean isActive) {
-        var trainer = dao.findByUsername(username)
-                .orElseThrow(() -> new TrainerNotFoundException(username));
-
-        trainer.getUser().setActive(isActive);
-        dao.save(trainer);
+//        var trainer = dao.findByUsername(username)
+//                .orElseThrow(() -> new TrainerNotFoundException(username));
+//
+//        trainer.getUser().setActive(isActive);
+//        dao.save(trainer);
     }
 
     @Transactional
     public void deleteByUserName(String username){
-        dao.deleteByUsername(username);
+
+//        dao.deleteByUsername(username);
     }
 }

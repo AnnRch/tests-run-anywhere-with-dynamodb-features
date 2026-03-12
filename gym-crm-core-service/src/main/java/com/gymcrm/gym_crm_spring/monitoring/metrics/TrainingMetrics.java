@@ -15,21 +15,21 @@ import java.time.LocalDate;
 public class TrainingMetrics implements ApplicationListener<ApplicationReadyEvent> {
 
     private final MeterRegistry meterRegistry;
-    private final TrainingService trainingService;
+//    private final TrainingService trainingService;
 
     @Override
     public void onApplicationEvent(ApplicationReadyEvent event) {
 
-        Gauge.builder("gymcrm.trainings.total", () -> safeGet(() -> trainingService.findAll().size()))
-                .description("Total number of trainings in the system")
-                .register(meterRegistry);
+//        Gauge.builder("gymcrm.trainings.total", () -> safeGet(() -> trainingService.findAll().size()))
+//                .description("Total number of trainings in the system")
+//                .register(meterRegistry);
 
-        Gauge.builder("gymcrm.trainings.today", () -> safeGet(() ->
-                        trainingService.findAll().stream()
-                                .filter(t -> LocalDate.now().equals(t.getTrainingDate()))
-                                .count()))
-                .description("Number of trainings created today")
-                .register(meterRegistry);
+//        Gauge.builder("gymcrm.trainings.today", () -> safeGet(() ->
+//                        trainingService.findAll().stream()
+//                                .filter(t -> LocalDate.now().equals(t.getTrainingDate()))
+//                                .count()))
+//                .description("Number of trainings created today")
+//                .register(meterRegistry);
     }
 
     private double safeGet(SupplierWithException<Number> supplier) {

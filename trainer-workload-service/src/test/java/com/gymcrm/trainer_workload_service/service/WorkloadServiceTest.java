@@ -1,6 +1,6 @@
 package com.gymcrm.trainer_workload_service.service;
 
-import com.gymcrm.trainer_workload_service.dto.ActionType;
+import com.gymcrm.trainer_workload_service.dto.enums.ActionType;
 import com.gymcrm.trainer_workload_service.dto.TrainerWorkloadRequest;
 import com.gymcrm.trainer_workload_service.entity.TrainerWorkload;
 import com.gymcrm.trainer_workload_service.repository.impl.CommandRepositoryImpl;

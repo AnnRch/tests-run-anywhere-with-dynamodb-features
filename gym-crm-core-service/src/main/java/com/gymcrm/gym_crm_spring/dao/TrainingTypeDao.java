@@ -6,17 +6,18 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
 
-@Repository
+//@Repository
 public class TrainingTypeDao extends AbstractDaoJpa<TrainingType> {
     public TrainingTypeDao() {
         super(TrainingType.class);
     }
 
     public Optional<TrainingType> findByName(String name) {
-        return getEntityManager()
-                .createQuery("select t from TrainingType t where t.trainingTypeName = :name", TrainingType.class)
-                .setParameter("name", name)
-                .getResultStream()
-                .findFirst();
+//        return getEntityManager()
+//                .createQuery("select t from TrainingType t where t.trainingTypeName = :name", TrainingType.class)
+//                .setParameter("name", name)
+//                .getResultStream()
+//                .findFirst();
+        return null;
     }
 }

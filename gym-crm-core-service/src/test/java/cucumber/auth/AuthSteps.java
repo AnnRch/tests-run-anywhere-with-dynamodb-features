@@ -8,6 +8,7 @@ import com.gymcrm.gym_crm_spring.dto.TrainerRegistrationRequest;
 import com.gymcrm.gym_crm_spring.facade.GymFacade;
 import com.gymcrm.gym_crm_spring.service.UserService;
 import io.cucumber.datatable.DataTable;
+import io.cucumber.java.BeforeAll;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -17,6 +18,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
 import java.util.Optional;
+import java.util.TimeZone;
 
 import static org.hamcrest.Matchers.notNullValue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
@@ -33,6 +35,11 @@ public class AuthSteps {
     private UserService userService;
 
     private ResultActions latestResponse;
+
+    @BeforeAll
+    public static void setup() {
+        TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
+    }
 
     @When("I register a trainee with the following details:")
     public void iRegisterTrainee(DataTable dataTable) throws Exception {

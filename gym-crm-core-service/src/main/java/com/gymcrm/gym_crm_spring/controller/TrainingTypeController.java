@@ -23,7 +23,7 @@ import java.util.List;
 @Validated
 public class TrainingTypeController {
 
-    private final GymFacade gymFacade;
+//    private final GymFacade gymFacade;
 
     @Operation(
             summary = "Get all training types",
@@ -35,6 +35,8 @@ public class TrainingTypeController {
     @ResponseStatus(HttpStatus.OK)
     @GetMapping
     public List<TrainingTypeResponse> getAllTrainingTypes() {
-        return gymFacade.getAllTrainingTypes();
+
+//        return gymFacade.getAllTrainingTypes();
+        return null;
     }
 }

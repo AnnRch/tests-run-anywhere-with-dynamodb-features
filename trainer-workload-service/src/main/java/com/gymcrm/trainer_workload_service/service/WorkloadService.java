@@ -1,31 +1,28 @@
 package com.gymcrm.trainer_workload_service.service;
 
-import com.gymcrm.trainer_workload_service.dto.ActionType;
+import com.gymcrm.trainer_workload_service.dto.enums.ActionType;
 import com.gymcrm.trainer_workload_service.dto.TrainerWorkloadRequest;
 import com.gymcrm.trainer_workload_service.entity.MonthSummary;
 import com.gymcrm.trainer_workload_service.entity.TrainerWorkload;
 import com.gymcrm.trainer_workload_service.entity.YearSummary;
 import com.gymcrm.trainer_workload_service.exception.InvalidDeleteException;
 import com.gymcrm.trainer_workload_service.exception.TrainerNotFoundException;
-import com.gymcrm.trainer_workload_service.repository.CommandRepository;
-import com.gymcrm.trainer_workload_service.repository.QueryRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-@Service
+//@Service
 @Slf4j
 @RequiredArgsConstructor
 public class WorkloadService {
 
     private final Map<String, TrainerWorkload> workloadMap = new ConcurrentHashMap<>();
-    private final CommandRepository commandRepository;
-    private final QueryRepository queryRepository;
+//    private final CommandRepository commandRepository;
+//    private final QueryRepository queryRepository;
 
     public void updateWorkload(TrainerWorkloadRequest request) {
         log.info("Updating workload for trainer: {}", request.getUsername());
@@ -40,7 +37,9 @@ public class WorkloadService {
     }
 
     public TrainerWorkload getWorkload(String username) {
-        return queryRepository.findByUsername(username);
+
+//        return queryRepository.findByUsername(username);
+        return null;
     }
 
     public void createTrainerLogic(TrainerWorkloadRequest request){
@@ -51,15 +50,16 @@ public class WorkloadService {
                 .status(request.getIsActive() ? "ACTIVE" : "INACTIVE")
                 .build();
 
-        commandRepository.createTrainerIfNotExists(trainerWorkload);
+//        commandRepository.createTrainerIfNotExists(trainerWorkload);
     }
 
     public void saveTrainerData(TrainerWorkloadRequest request){
-        commandRepository.updateTrainerYearMonthDuration(request);
+//        commandRepository.updateTrainerYearMonthDuration(request);
     }
 
     public void deleteTrainer(String username){
-        commandRepository.deleteByUsername(username);
+
+//        commandRepository.deleteByUsername(username);
     }
 
     private void handleAdd(TrainerWorkloadRequest request) {

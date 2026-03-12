@@ -6,7 +6,7 @@ import org.springframework.stereotype.Repository;
 import java.time.LocalDate;
 import java.util.List;
 
-@Repository
+//@Repository
 public class TrainingDao extends AbstractDaoJpa<Training> {
     public TrainingDao() {
         super(Training.class);
@@ -32,14 +32,15 @@ public class TrainingDao extends AbstractDaoJpa<Training> {
             jpql.append(" and lower(tr.trainingType.trainingTypeName) = :ttype");
         }
 
-        TypedQuery<Training> query = getEntityManager().createQuery(jpql.toString(), Training.class);
-        query.setParameter("trainee", traineeUsername.toLowerCase());
-        if (from != null) { query.setParameter("from", from); }
-        if (to != null) { query.setParameter("to", to); }
-        if (trainerName != null) { query.setParameter("tname", "%" + trainerName.toLowerCase() + "%"); }
-        if (trainingType != null) { query.setParameter("ttype", trainingType.toLowerCase()); }
-
-        return query.getResultList();
+//        TypedQuery<Training> query = getEntityManager().createQuery(jpql.toString(), Training.class);
+//        query.setParameter("trainee", traineeUsername.toLowerCase());
+//        if (from != null) { query.setParameter("from", from); }
+//        if (to != null) { query.setParameter("to", to); }
+//        if (trainerName != null) { query.setParameter("tname", "%" + trainerName.toLowerCase() + "%"); }
+//        if (trainingType != null) { query.setParameter("ttype", trainingType.toLowerCase()); }
+//
+//        return query.getResultList();
+        return null;
     }
 
     public List<Training> findByCriteriaForTrainer(String trainerUsername,
@@ -58,12 +59,13 @@ public class TrainingDao extends AbstractDaoJpa<Training> {
             jpql.append(" and (lower(tr.trainee.user.firstName) like :tname or lower(tr.trainee.user.lastName) like :tname)");
         }
 
-        TypedQuery<Training> query = getEntityManager().createQuery(jpql.toString(), Training.class);
-        query.setParameter("trainer", trainerUsername.toLowerCase());
-        if (from != null) query.setParameter("from", from);
-        if (to != null) query.setParameter("to", to);
-        if (traineeName != null) query.setParameter("tname", "%" + traineeName.toLowerCase() + "%");
-
-        return query.getResultList();
+//        TypedQuery<Training> query = getEntityManager().createQuery(jpql.toString(), Training.class);
+//        query.setParameter("trainer", trainerUsername.toLowerCase());
+//        if (from != null) query.setParameter("from", from);
+//        if (to != null) query.setParameter("to", to);
+//        if (traineeName != null) query.setParameter("tname", "%" + traineeName.toLowerCase() + "%");
+//
+//        return query.getResultList();
+        return null;
     }
 }

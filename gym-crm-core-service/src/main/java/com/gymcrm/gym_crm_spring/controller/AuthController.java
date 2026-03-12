@@ -35,14 +35,15 @@ import java.util.Map;
 @Validated
 public class AuthController {
 
-    private final GymFacade gymFacade;
+//    private final GymFacade gymFacade;
 
     @Operation(summary = "Registration of new Trainee", description = "Create Trainee and return username")
     @ApiResponse(responseCode = "201", description = "Trainee registered successfully!")
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/register/trainee")
     public TraineeRegistrationResponse register(@Valid @RequestBody TraineeRegistrationRequest request) {
-        return gymFacade.registerTrainee(request);
+//        return gymFacade.registerTrainee(request);
+        return null;
 
     }
 
@@ -51,7 +52,8 @@ public class AuthController {
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/register/trainer")
     public TrainerRegistrationResponse register(@Valid @RequestBody TrainerRegistrationRequest request) {
-        return gymFacade.registerTrainer(request);
+//        return gymFacade.registerTrainer(request);
+        return null;
 
     }
 
@@ -61,21 +63,23 @@ public class AuthController {
     @ApiResponse(responseCode = "423", description = "Account temporarily locked")
     @PostMapping("/login")
     public ResponseEntity<Map<String, String>> login(@Valid @RequestBody LoginRequest request) {
-        try {
-            String token = gymFacade.login(request);
-            return ResponseEntity.ok(Map.of("token", token));
-        } catch (InvalidCredentialsException e) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", e.getMessage()));
-        } catch (LockedException e) {
-            return ResponseEntity.status(HttpStatus.LOCKED).body(Map.of("error", e.getMessage()));
-        }
+//        try {
+//            String token = gymFacade.login(request);
+//            return ResponseEntity.ok(Map.of("token", token));
+//        } catch (InvalidCredentialsException e) {
+//            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", e.getMessage()));
+//        } catch (LockedException e) {
+//            return ResponseEntity.status(HttpStatus.LOCKED).body(Map.of("error", e.getMessage()));
+//        }
+        return null;
     }
 
     @Operation(summary = "Logout (invalidate token)")
     @PostMapping("/logout")
     public ResponseEntity<Void> logout(@RequestHeader("Authorization") String authHeader) {
-        gymFacade.logout(authHeader);
-        return ResponseEntity.ok().build();
+//        gymFacade.logout(authHeader);
+//        return ResponseEntity.ok().build();
+        return null;
     }
 
     @Operation(summary = "Change user password", description = "Change password for existing user")
@@ -83,7 +87,6 @@ public class AuthController {
     @ResponseStatus(HttpStatus.OK)
     @PutMapping("/change-login")
     public void changeLogin(@Valid @RequestBody ChangePasswordRequest request) {
-        gymFacade.changeLogin(request);
-
+//        gymFacade.changeLogin(request);
     }
 }

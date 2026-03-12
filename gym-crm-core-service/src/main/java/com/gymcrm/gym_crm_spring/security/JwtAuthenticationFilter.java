@@ -19,9 +19,9 @@ import java.io.IOException;
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
-    private final JwtTokenProvider jwtTokenProvider;
-    private final TokenStore tokenStore;
-    private final UserDetailsServiceImpl userDetailsService;
+//    private final JwtTokenProvider jwtTokenProvider;
+//    private final TokenStore tokenStore;
+//    private final UserDetailsServiceImpl userDetailsService;
 
     private static final Logger logger =
             LoggerFactory.getLogger(JwtAuthenticationFilter.class);
@@ -39,21 +39,21 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 return;
             }
 
-            String username = jwtTokenProvider.extractUsername(token);
-            if (!isAuthenticationRequired(username)) {
-                filterChain.doFilter(request, response);
-                return;
-            }
+//            String username = jwtTokenProvider.extractUsername(token);
+//            if (!isAuthenticationRequired(username)) {
+//                filterChain.doFilter(request, response);
+//                return;
+//            }
+//
+//            UserDetails userDetails =
+//                    userDetailsService.loadUserByUsername(username);
+//
+//            if (!tokenStore.isTokenValid(token, userDetails)) {
+//                filterChain.doFilter(request, response);
+//                return;
+//            }
 
-            UserDetails userDetails =
-                    userDetailsService.loadUserByUsername(username);
-
-            if (!tokenStore.isTokenValid(token, userDetails)) {
-                filterChain.doFilter(request, response);
-                return;
-            }
-
-            authenticate(userDetails, request);
+//            authenticate(userDetails, request);
 
         } catch (Exception ex) {
             logger.warn(

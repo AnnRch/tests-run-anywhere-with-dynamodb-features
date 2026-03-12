@@ -14,9 +14,9 @@ import java.util.UUID;
 @Slf4j
 public abstract class AbstractDaoJpa<T> {
 
-    @PersistenceContext
-    @Getter(AccessLevel.PROTECTED)
-    private EntityManager entityManager;
+//    @PersistenceContext
+//    @Getter(AccessLevel.PROTECTED)
+//    private EntityManager entityManager;
 
     private final Class<T> clazz;
 
@@ -25,24 +25,28 @@ public abstract class AbstractDaoJpa<T> {
     }
 
     public T save(T entity) {
-        T merged = entityManager.merge(entity);
-        log.debug("Saved {}: {}", clazz.getSimpleName(), merged);
-        return merged;
+//        T merged = entityManager.merge(entity);
+//        log.debug("Saved {}: {}", clazz.getSimpleName(), merged);
+//        return merged;
+        return null;
     }
 
     public Optional<T> findById(UUID id) {
-        return Optional.ofNullable(entityManager.find(clazz, id));
+
+//        return Optional.ofNullable(entityManager.find(clazz, id));
+        return Optional.empty();
     }
 
     public List<T> findAll() {
-        TypedQuery<T> q = entityManager.createQuery("select e from " + clazz.getSimpleName() + " e", clazz);
-        return q.getResultList();
+//        TypedQuery<T> q = entityManager.createQuery("select e from " + clazz.getSimpleName() + " e", clazz);
+//        return q.getResultList();
+        return null;
     }
 
     public void delete(UUID id) {
-        findById(id).ifPresent(entity -> {
-            entityManager.remove(entityManager.contains(entity) ? entity : entityManager.merge(entity));
-            log.debug("Deleted {} id={}", clazz.getSimpleName(), id);
-        });
+//        findById(id).ifPresent(entity -> {
+//            entityManager.remove(entityManager.contains(entity) ? entity : entityManager.merge(entity));
+//            log.debug("Deleted {} id={}", clazz.getSimpleName(), id);
+//        });
     }
 }

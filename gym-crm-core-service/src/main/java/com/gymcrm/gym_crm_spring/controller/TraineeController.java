@@ -40,7 +40,7 @@ import java.util.List;
 @Validated
 public class TraineeController {
 
-    private final GymFacade gymFacade;
+//    private final GymFacade gymFacade;
 
     @Operation(summary = "Get Trainee Profile", description = "Returns Trainee profile information by username")
     @ApiResponses({
@@ -49,7 +49,8 @@ public class TraineeController {
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/profile")
     public TraineeProfileResponse getProfile() {
-        return gymFacade.getTraineeProfile(SecurityContextHolder.getContext().getAuthentication().getName());
+//        return gymFacade.getTraineeProfile(SecurityContextHolder.getContext().getAuthentication().getName());
+        return null;
     }
 
     @Operation(summary = "Update Trainee Profile", description = "Update trainee profile and return updated data")
@@ -63,7 +64,8 @@ public class TraineeController {
     public TraineeProfileUpdateResponse updateProfile(
             @Valid @RequestBody TraineeProfileUpdateRequest request
     ) {
-        return gymFacade.updateTraineeProfile(request);
+//        return gymFacade.updateTraineeProfile(request);
+        return null;
     }
 
     @Operation(summary = "Delete Trainee Profile", description = "Deletes trainee profile by username")
@@ -73,7 +75,7 @@ public class TraineeController {
     @ResponseStatus(HttpStatus.OK)
     @DeleteMapping("/profile")
     public void deleteProfile() {
-        gymFacade.deleteTraineeProfile(SecurityContextHolder.getContext().getAuthentication().getName());
+//        gymFacade.deleteTraineeProfile(SecurityContextHolder.getContext().getAuthentication().getName());
     }
 
     @Operation(summary = "Update Trainee's Trainer List", description = "Updates the list of trainers assigned to a trainee")
@@ -86,7 +88,8 @@ public class TraineeController {
     public TraineeTrainerListUpdateResponse updateTrainerList(
             @Valid @RequestBody TraineeTrainerListUpdateRequest request
     ) {
-        return gymFacade.updateTraineeTrainerList(request);
+//        return gymFacade.updateTraineeTrainerList(request);
+        return null;
     }
 
     @Operation(
@@ -106,7 +109,8 @@ public class TraineeController {
             @RequestParam(required = false) String trainerName,
             @RequestParam(required = false) String trainingType
     ) {
-        return gymFacade.getTraineeTrainings(username, from, to, trainerName, trainingType);
+//        return gymFacade.getTraineeTrainings(username, from, to, trainerName, trainingType);
+        return null;
     }
 
     @Operation(summary = "Activate or Deactivate Trainee",
@@ -120,6 +124,6 @@ public class TraineeController {
     public void activateTrainee(
             @Valid @RequestBody TraineeActivationRequest request
     ) {
-        gymFacade.activateTrainee(request);
+//        gymFacade.activateTrainee(request);
     }
 }

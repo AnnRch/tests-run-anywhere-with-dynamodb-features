@@ -5,17 +5,18 @@ import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
-@Repository
+//@Repository
 public class UserDao extends AbstractDaoJpa<User> {
     public UserDao() {
         super(User.class);
     }
 
     public Optional<User> findByUsername(String username) {
-        return getEntityManager()
-                .createQuery("select u from User u where lower(u.username)=:u", User.class)
-                .setParameter("u", username.toLowerCase())
-                .getResultStream()
-                .findFirst();
+//        return getEntityManager()
+//                .createQuery("select u from User u where lower(u.username)=:u", User.class)
+//                .setParameter("u", username.toLowerCase())
+//                .getResultStream()
+//                .findFirst();
+        return null;
     }
 }

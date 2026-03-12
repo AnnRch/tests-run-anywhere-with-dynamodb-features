@@ -30,66 +30,75 @@ import java.util.List;
 @RequiredArgsConstructor
 public class SecurityConfig {
 
-    private final JwtTokenProvider jwtTokenProvider;
-    private final TokenStore tokenStore;
+//    private final JwtTokenProvider jwtTokenProvider;
+//    private final TokenStore tokenStore;
+
+//    @Bean
+//    public JwtAuthenticationFilter jwtAuthenticationFilter(UserDetailsServiceImpl userDetailsService) {
+//        return new JwtAuthenticationFilter(jwtTokenProvider, tokenStore, userDetailsService);
+//    }
+
+//    @Bean
+//    public FilterRegistrationBean<JwtAuthenticationFilter> jwtFilterRegistration(JwtAuthenticationFilter filter) {
+//        FilterRegistrationBean<JwtAuthenticationFilter> registration = new FilterRegistrationBean<>(filter);
+//        registration.setEnabled(false); // Disables automatic registration in the main filter chain
+//        return registration;
+//    }
 
     @Bean
-    public JwtAuthenticationFilter jwtAuthenticationFilter(UserDetailsServiceImpl userDetailsService) {
-        return new JwtAuthenticationFilter(jwtTokenProvider, tokenStore, userDetailsService);
-    }
+//    public SecurityFilterChain securityFilterChain(HttpSecurity http,
+//                                                   JwtAuthenticationFilter jwtFilter)
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-    @Bean
-    public FilterRegistrationBean<JwtAuthenticationFilter> jwtFilterRegistration(JwtAuthenticationFilter filter) {
-        FilterRegistrationBean<JwtAuthenticationFilter> registration = new FilterRegistrationBean<>(filter);
-        registration.setEnabled(false); // Disables automatic registration in the main filter chain
-        return registration;
-    }
-
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http,
-                                                   JwtAuthenticationFilter jwtFilter) throws Exception {
+//        http
+//                .csrf(AbstractHttpConfigurer::disable)
+//                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+//                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+//                .authorizeHttpRequests(auth -> auth
+//                        .requestMatchers("/error").permitAll()
+//                        .requestMatchers(HttpMethod.POST, "/register/trainer").permitAll()
+//                        .requestMatchers(HttpMethod.POST, "/login").permitAll()
+//                        .requestMatchers(HttpMethod.GET, "/api/training-types").permitAll()
+//                        .requestMatchers(HttpMethod.POST, "/api/trainers", "/api/trainees").permitAll()
+//                        .requestMatchers(
+//
+//                                "/swagger-ui.html",
+//                                "/swagger-ui/**",
+//                                "/v3/api-docs", "/v3/api-docs/**",
+//                                "/webjars/**",
+//                                "/swagger-resources", "/swagger-resources/**",
+//                                "/actuator/health/**",
+//                                "/actuator/**"
+//                        ).permitAll()
+//                        .requestMatchers(HttpMethod.POST, "/api/auth/**").permitAll()
+//                        .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
+//                        .anyRequest().authenticated()
+//                )
+//                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
+//                .exceptionHandling(ex -> ex
+//                        .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))
+//                );
+//
+//        return http.build();
 
         http
                 .csrf(AbstractHttpConfigurer::disable)
-                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/error").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/register/trainer").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/login").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/training-types").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/trainers", "/api/trainees").permitAll()
-                        .requestMatchers(
-
-                                "/swagger-ui.html",
-                                "/swagger-ui/**",
-                                "/v3/api-docs", "/v3/api-docs/**",
-                                "/webjars/**",
-                                "/swagger-resources", "/swagger-resources/**",
-                                "/actuator/health/**",
-                                "/actuator/**"
-                        ).permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/auth/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
-                        .anyRequest().authenticated()
-                )
-                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
-                .exceptionHandling(ex -> ex
-                        .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))
+                        .requestMatchers("/actuator/**").permitAll() // Add this line
+                        .anyRequest().permitAll()
                 );
-
         return http.build();
     }
 
-    @Bean
-    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
-        return config.getAuthenticationManager();
-    }
+//    @Bean
+//    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
+//        return config.getAuthenticationManager();
+//    }
 
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
+//    @Bean
+//    public PasswordEncoder passwordEncoder() {
+//        return new BCryptPasswordEncoder();
+//    }
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {

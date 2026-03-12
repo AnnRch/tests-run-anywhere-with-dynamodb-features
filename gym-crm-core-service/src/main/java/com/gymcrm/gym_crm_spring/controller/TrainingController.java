@@ -22,7 +22,7 @@ import java.util.UUID;
 @Validated
 public class TrainingController {
 
-    private final GymFacade gymFacade;
+//    private final GymFacade gymFacade;
 
     @Operation(
             summary = "Add Training",
@@ -37,7 +37,7 @@ public class TrainingController {
     public void addTraining(
             @Valid @RequestBody TrainingCreateRequest request
     ) {
-        gymFacade.addTraining(request);
+//        gymFacade.addTraining(request);
     }
 
     @Operation(summary = "Delete training")
@@ -49,6 +49,7 @@ public class TrainingController {
     @PreAuthorize("@trainingSecurity.isTrainerOwner(#id, authentication.name)")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteTraining(@PathVariable UUID id) {
-        gymFacade.deleteTraining(id);
+        
+//        gymFacade.deleteTraining(id);
     }
 }

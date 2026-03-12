@@ -57,21 +57,21 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
-@Component
+//@Component
 @RequiredArgsConstructor
 @Slf4j
 public class GymFacade {
 
-    private final TraineeService traineeService;
-    private final TrainerService trainerService;
-    private final UserService userService;
-    private final TrainingTypeService trainingTypeService;
-    private final TrainingService trainingService;
-    private final TokenStore tokenStore;
-    private final PasswordEncoder encoder;
-    private final BruteForceProtectionService bruteForceProtectionService;
-
-    private final WorkloadMessageProducer workloadMessageProducer;
+//    private final TraineeService traineeService;
+//    private final TrainerService trainerService;
+//    private final UserService userService;
+//    private final TrainingTypeService trainingTypeService;
+//    private final TrainingService trainingService;
+//    private final TokenStore tokenStore;
+//    private final PasswordEncoder encoder;
+//    private final BruteForceProtectionService bruteForceProtectionService;
+//
+//    private final WorkloadMessageProducer workloadMessageProducer;
 
 
     @Transactional
@@ -88,163 +88,175 @@ public class GymFacade {
                 .address(request.address().orElse(null))
                 .build();
 
-        traineeService.save(trainee);
+//        traineeService.save(trainee);
 
-        return new TraineeRegistrationResponse(user.getUsername(), rawPassword);
+//        return new TraineeRegistrationResponse(user.getUsername(), rawPassword);
+        return null;
     }
 
     @Transactional
     public TrainerRegistrationResponse registerTrainer(TrainerRegistrationRequest request) {
         checkIfUserAlreadyExists(request.firstName(), request.lastName());
 
-        TrainingType specialization = trainingTypeService.findByName(request.specializationName())
-                .orElseThrow(() -> new TrainingTypeNotFoundException(request.specializationName()));
-
-        var userWithPassword = createAndPrepareUser(request.firstName(), request.lastName());
-        var user = userWithPassword.user();
-        var rawPassword = userWithPassword.rawPassword();
-
-        Trainer trainer = Trainer.builder()
-                .user(user)
-                .specialization(specialization)
-                .build();
-
-        trainerService.save(trainer);
-
-        //sync with workload
-        TrainerWorkloadRequest trainerWorkloadRequest = TrainerWorkloadRequest.builder()
-                .username(trainer.getUser().getUsername())
-                .firstName(trainer.getUser().getFirstName())
-                .lastName(trainer.getUser().getLastName())
-                .isActive(trainer.getUser().getActive())
-                .build();
-
-        workloadMessageProducer.sendWorkloadCreateTrainer(trainerWorkloadRequest);
-        return new TrainerRegistrationResponse(user.getUsername(), rawPassword);
+//        TrainingType specialization = trainingTypeService.findByName(request.specializationName())
+//                .orElseThrow(() -> new TrainingTypeNotFoundException(request.specializationName()));
+//
+//        var userWithPassword = createAndPrepareUser(request.firstName(), request.lastName());
+//        var user = userWithPassword.user();
+//        var rawPassword = userWithPassword.rawPassword();
+//
+//        Trainer trainer = Trainer.builder()
+//                .user(user)
+//                .specialization(specialization)
+//                .build();
+//
+//        trainerService.save(trainer);
+//
+//        //sync with workload
+//        TrainerWorkloadRequest trainerWorkloadRequest = TrainerWorkloadRequest.builder()
+//                .username(trainer.getUser().getUsername())
+//                .firstName(trainer.getUser().getFirstName())
+//                .lastName(trainer.getUser().getLastName())
+//                .isActive(trainer.getUser().getActive())
+//                .build();
+//
+//        workloadMessageProducer.sendWorkloadCreateTrainer(trainerWorkloadRequest);
+//        return new TrainerRegistrationResponse(user.getUsername(), rawPassword);
+        return null;
     }
 
     private void checkIfUserAlreadyExists(String firstName, String lastName) {
-        boolean traineeExists = traineeService.existsByFirstAndLastName(firstName, lastName);
-        boolean trainerExists = trainerService.existsByFirstAndLastName(firstName, lastName);
-        if (traineeExists || trainerExists) {
-            throw new UserAlreadyExistsException("User is already registered as Trainee or Trainer");
-        }
+//        boolean traineeExists = traineeService.existsByFirstAndLastName(firstName, lastName);
+//        boolean trainerExists = trainerService.existsByFirstAndLastName(firstName, lastName);
+//        if (traineeExists || trainerExists) {
+//            throw new UserAlreadyExistsException("User is already registered as Trainee or Trainer");
+//        }
     }
 
     private record UserWithPassword(User user, String rawPassword) {}
 
     private UserWithPassword createAndPrepareUser(String firstName, String lastName) {
-        User user = User.builder()
-                .firstName(firstName)
-                .lastName(lastName)
-                .active(true)
-                .build();
-
-        String username = UserUtils.generateUsername(firstName, lastName, userService.findAll());
-        String rawPassword = UserUtils.generatePassword();
-        String encodedPassword = encoder.encode(rawPassword);
-
-        user.setUsername(username);
-        user.setPassword(encodedPassword);
-
-        return new UserWithPassword(user, rawPassword);
+//        User user = User.builder()
+//                .firstName(firstName)
+//                .lastName(lastName)
+//                .active(true)
+//                .build();
+//
+//        String username = UserUtils.generateUsername(firstName, lastName, userService.findAll());
+//        String rawPassword = UserUtils.generatePassword();
+//        String encodedPassword = encoder.encode(rawPassword);
+//
+//        user.setUsername(username);
+//        user.setPassword(encodedPassword);
+//
+//        return new UserWithPassword(user, rawPassword);
+        return null;
     }
 
     @Transactional(readOnly = true)
     public String login(LoginRequest request) {
         String username = request.username();
 
-        if (bruteForceProtectionService.isLocked(username)) {
-            throw new LockedException("Account temporarily locked due to too many failed attempts. Try again in 5 minutes.");
-        }
-
-        try {
-            var user = userService.findByUsername(username)
-                    .orElseThrow(() -> new BadCredentialsException("Invalid credentials"));
-
-            if (!encoder.matches(request.password(), user.getPassword())) {
-                bruteForceProtectionService.recordFailedAttempt(username);
-                throw new InvalidCredentialsException("Invalid credentials");
-            }
-            bruteForceProtectionService.resetAttempts(username);
-
-            var userDetails = org.springframework.security.core.userdetails.User
-                    .withUsername(user.getUsername())
-                    .password(user.getPassword())
-                    .authorities("USER")
-                    .build();
-
-            return tokenStore.createToken(userDetails);
-
-        } catch (BadCredentialsException e) {
-            bruteForceProtectionService.recordFailedAttempt(username);
-            throw new InvalidCredentialsException("Invalid credentials", e);
-        }
+//        if (bruteForceProtectionService.isLocked(username)) {
+//            throw new LockedException("Account temporarily locked due to too many failed attempts. Try again in 5 minutes.");
+//        }
+//
+//        try {
+//            var user = userService.findByUsername(username)
+//                    .orElseThrow(() -> new BadCredentialsException("Invalid credentials"));
+//
+//            if (!encoder.matches(request.password(), user.getPassword())) {
+//                bruteForceProtectionService.recordFailedAttempt(username);
+//                throw new InvalidCredentialsException("Invalid credentials");
+//            }
+//            bruteForceProtectionService.resetAttempts(username);
+//
+//            var userDetails = org.springframework.security.core.userdetails.User
+//                    .withUsername(user.getUsername())
+//                    .password(user.getPassword())
+//                    .authorities("USER")
+//                    .build();
+//
+//            return tokenStore.createToken(userDetails);
+//
+//        } catch (BadCredentialsException e) {
+//            bruteForceProtectionService.recordFailedAttempt(username);
+//            throw new InvalidCredentialsException("Invalid credentials", e);
+//        }
+        return null;
     }
 
     @Transactional
     public void logout(String authHeader) {
-        if (authHeader != null && authHeader.startsWith("Bearer ")) {
-            String token = authHeader.substring(7);
-            tokenStore.invalidateToken(token);
-        }
+//        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+//            String token = authHeader.substring(7);
+//            tokenStore.invalidateToken(token);
+//        }
     }
 
     @Transactional
     public void changeLogin(ChangePasswordRequest request) {
-        userService.changePassword(
-                request.username(),
-                request.oldPassword(),
-                request.newPassword()
-        );
+//        userService.changePassword(
+//                request.username(),
+//                request.oldPassword(),
+//                request.newPassword()
+//        );
     }
 
     @Transactional(readOnly = true)
     public TraineeProfileResponse getTraineeProfile(String username) {
-        return traineeService.getProfile(username);
+//        return traineeService.getProfile(username);
+        return null;
     }
 
     @Transactional
     public TraineeProfileUpdateResponse updateTraineeProfile(TraineeProfileUpdateRequest request) {
-        return traineeService.updateProfile(request);
+//        return traineeService.updateProfile(request);
+        return null;
     }
 
     @Transactional
     public void deleteTraineeProfile(String username) {
-        traineeService.deleteByUsername(username);
+
+//        traineeService.deleteByUsername(username);
     }
 
     @Transactional
     public void deleteTrainerProfile(String username){
-       Trainer trainer = trainerService.findByUsername(username)
-               .orElseThrow(() -> new TrainerNotFoundException(username));
-
-       trainerService.deleteByUserName(trainer.getUser().getUsername());
-
-       TrainerWorkloadRequest request = TrainerWorkloadRequest.builder()
-               .username(username)
-               .build();
-       workloadMessageProducer.sendWorkloadDeleteTrainer(request);
+//       Trainer trainer = trainerService.findByUsername(username)
+//               .orElseThrow(() -> new TrainerNotFoundException(username));
+//
+//       trainerService.deleteByUserName(trainer.getUser().getUsername());
+//
+//       TrainerWorkloadRequest request = TrainerWorkloadRequest.builder()
+//               .username(username)
+//               .build();
+//       workloadMessageProducer.sendWorkloadDeleteTrainer(request);
     }
 
     @Transactional(readOnly = true)
     public TrainerProfileResponse getTrainerProfile(String username) {
-        return trainerService.getProfile(username);
+
+//        return trainerService.getProfile(username);
+        return null;
     }
 
     @Transactional
     public TrainerProfileUpdateResponse updateTrainerProfile(TrainerProfileUpdateRequest request) {
-        return trainerService.updateProfile(request);
+//        return trainerService.updateProfile(request);
+        return null;
     }
 
     @Transactional(readOnly = true)
     public List<TrainerShortResponse> getNotAssignedActiveTrainers(String traineeUsername) {
-        return trainerService.getNotAssignedActiveTrainers(traineeUsername);
+//        return trainerService.getNotAssignedActiveTrainers(traineeUsername);
+        return null;
     }
 
     @Transactional
     public TraineeTrainerListUpdateResponse updateTraineeTrainerList(TraineeTrainerListUpdateRequest request) {
-        return traineeService.updateTrainerList(request);
+//        return traineeService.updateTrainerList(request);
+        return null;
     }
 
     @Transactional(readOnly = true)
@@ -255,7 +267,8 @@ public class GymFacade {
             String trainerName,
             String trainingType
     ) {
-        return traineeService.getTraineeTrainings(username, from, to, trainerName, trainingType);
+//        return traineeService.getTraineeTrainings(username, from, to, trainerName, trainingType);
+        return null;
     }
 
     @Transactional(readOnly = true)
@@ -265,15 +278,16 @@ public class GymFacade {
             LocalDate to,
             String traineeName
     ) {
-        trainerService.findByUsername(username)
-                .orElseThrow(() -> new TrainerNotFoundException(username));
-
-        var trainings = trainingService.findByCriteriaForTrainer(username, from, to, traineeName)
-                .stream()
-                .map(this::mapToTrainerTrainingResponse)
-                .toList();
-
-        return new TrainerTrainingsListResponse(trainings);
+//        trainerService.findByUsername(username)
+//                .orElseThrow(() -> new TrainerNotFoundException(username));
+//
+//        var trainings = trainingService.findByCriteriaForTrainer(username, from, to, traineeName)
+//                .stream()
+//                .map(this::mapToTrainerTrainingResponse)
+//                .toList();
+//
+//        return new TrainerTrainingsListResponse(trainings);
+        return null;
     }
 
     private TrainerTrainingsListResponse.TrainerTrainingResponse mapToTrainerTrainingResponse(
@@ -291,90 +305,91 @@ public class GymFacade {
 
     @Transactional
     public void addTraining(TrainingCreateRequest request) {
-        var trainee = traineeService.findByUsername(request.traineeUsername())
-                .orElseThrow(() -> new TraineeNotFoundException(request.traineeUsername()));
-
-        var trainer = trainerService.findByUsername(request.trainerUsername())
-                .orElseThrow(() -> new TrainerNotFoundException(request.trainerUsername()));
-
-        int durationForRequestedDate = trainingService.getDurationByTrainerAndDate(
-                request.trainerUsername(), request.trainingDate()
-        );
-
-        if (durationForRequestedDate + request.trainingDuration() > 8 * 60) {
-            throw new IllegalArgumentException("Trainer's daily working limit exceeded");
-        }
-
-        var training = new Training();
-        training.setTrainingName(request.trainingName());
-        training.setTrainingDate(request.trainingDate());
-        training.setTrainingDuration(request.trainingDuration());
-        training.setTrainee(trainee);
-        training.setTrainer(trainer);
-        training.setTrainingType(trainer.getSpecialization());
-
-        trainingService.saveTraining(training);
-
-        TrainerWorkloadRequest workloadRequest = TrainerWorkloadRequest.builder()
-                .username(trainer.getUser().getUsername())
-                .firstName(trainer.getUser().getFirstName())
-                .lastName(trainer.getUser().getLastName())
-                .isActive(trainer.getUser().getActive())
-                .trainingDate(training.getTrainingDate())
-                .trainingDuration(training.getTrainingDuration())
-                .actionType(ActionType.ADD)
-                .build();
-
-        try {
-            workloadMessageProducer.sendWorkloadUpdate(workloadRequest);
-            log.info("Workload message sent for trainer {}", workloadRequest.getUsername());
-        } catch (Exception e) {
-            log.error("Failed to send workload message for trainer {}", workloadRequest.getUsername(), e);
-        }
+//        var trainee = traineeService.findByUsername(request.traineeUsername())
+//                .orElseThrow(() -> new TraineeNotFoundException(request.traineeUsername()));
+//
+//        var trainer = trainerService.findByUsername(request.trainerUsername())
+//                .orElseThrow(() -> new TrainerNotFoundException(request.trainerUsername()));
+//
+//        int durationForRequestedDate = trainingService.getDurationByTrainerAndDate(
+//                request.trainerUsername(), request.trainingDate()
+//        );
+//
+//        if (durationForRequestedDate + request.trainingDuration() > 8 * 60) {
+//            throw new IllegalArgumentException("Trainer's daily working limit exceeded");
+//        }
+//
+//        var training = new Training();
+//        training.setTrainingName(request.trainingName());
+//        training.setTrainingDate(request.trainingDate());
+//        training.setTrainingDuration(request.trainingDuration());
+//        training.setTrainee(trainee);
+//        training.setTrainer(trainer);
+//        training.setTrainingType(trainer.getSpecialization());
+//
+//        trainingService.saveTraining(training);
+//
+//        TrainerWorkloadRequest workloadRequest = TrainerWorkloadRequest.builder()
+//                .username(trainer.getUser().getUsername())
+//                .firstName(trainer.getUser().getFirstName())
+//                .lastName(trainer.getUser().getLastName())
+//                .isActive(trainer.getUser().getActive())
+//                .trainingDate(training.getTrainingDate())
+//                .trainingDuration(training.getTrainingDuration())
+//                .actionType(ActionType.ADD)
+//                .build();
+//
+//        try {
+//            workloadMessageProducer.sendWorkloadUpdate(workloadRequest);
+//            log.info("Workload message sent for trainer {}", workloadRequest.getUsername());
+//        } catch (Exception e) {
+//            log.error("Failed to send workload message for trainer {}", workloadRequest.getUsername(), e);
+//        }
     }
 
     @Transactional
     public void deleteTraining(UUID trainingId) {
-        Training training = trainingService.findById(trainingId)
-                .orElseThrow(() -> new TrainingNotFoundException(trainingId));
-
-        trainingService.delete(trainingId);
-
-        Trainer trainer = training.getTrainer();
-
-        TrainerWorkloadRequest request = TrainerWorkloadRequest.builder()
-                .username(trainer.getUser().getUsername())
-                .firstName(trainer.getUser().getFirstName())
-                .lastName(trainer.getUser().getLastName())
-                .isActive(trainer.getUser().getActive())
-                .trainingDate(training.getTrainingDate())
-                .trainingDuration(training.getTrainingDuration())
-                .actionType(ActionType.DELETE)
-                .build();
-
-        try {
-            workloadMessageProducer.sendWorkloadUpdate(request);
-            log.info("Workload message sent for delete trainer {}", request.getUsername());
-        } catch (Exception e) {
-            log.error("Failed to send workload message for trainer {}", request.getUsername(), e);
-        }
+//        Training training = trainingService.findById(trainingId)
+//                .orElseThrow(() -> new TrainingNotFoundException(trainingId));
+//
+//        trainingService.delete(trainingId);
+//
+//        Trainer trainer = training.getTrainer();
+//
+//        TrainerWorkloadRequest request = TrainerWorkloadRequest.builder()
+//                .username(trainer.getUser().getUsername())
+//                .firstName(trainer.getUser().getFirstName())
+//                .lastName(trainer.getUser().getLastName())
+//                .isActive(trainer.getUser().getActive())
+//                .trainingDate(training.getTrainingDate())
+//                .trainingDuration(training.getTrainingDuration())
+//                .actionType(ActionType.DELETE)
+//                .build();
+//
+//        try {
+//            workloadMessageProducer.sendWorkloadUpdate(request);
+//            log.info("Workload message sent for delete trainer {}", request.getUsername());
+//        } catch (Exception e) {
+//            log.error("Failed to send workload message for trainer {}", request.getUsername(), e);
+//        }
     }
 
 
     @Transactional
     public void activateTrainee(TraineeActivationRequest request) {
-        traineeService.updateActivationStatus(request.username(), request.isActive());
+//        traineeService.updateActivationStatus(request.username(), request.isActive());
     }
 
     @Transactional
     public void activateTrainer(TrainerActivationRequest request) {
-        trainerService.updateActivationStatus(request.username(), request.isActive());
+//        trainerService.updateActivationStatus(request.username(), request.isActive());
     }
 
     @Transactional(readOnly = true)
     public List<TrainingTypeResponse> getAllTrainingTypes() {
-        return trainingTypeService.findAll().stream()
-                .map(tt -> new TrainingTypeResponse(tt.getId(), tt.getTrainingTypeName()))
-                .toList();
+//        return trainingTypeService.findAll().stream()
+//                .map(tt -> new TrainingTypeResponse(tt.getId(), tt.getTrainingTypeName()))
+//                .toList();
+        return null;
     }
 }

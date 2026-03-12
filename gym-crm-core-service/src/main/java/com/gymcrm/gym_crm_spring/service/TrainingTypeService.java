@@ -8,23 +8,27 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.Optional;
 
-@Service
+//@Service
 public class TrainingTypeService extends AbstractService<TrainingType> {
-    private final TrainingTypeDao dao;
+//    private final TrainingTypeDao dao;
 
     public TrainingTypeService(TrainingTypeDao dao) {
         super(dao);
-        this.dao = dao;
+//        this.dao = dao;
     }
 
     @Transactional(readOnly = true)
     public Optional<TrainingType> findByName(String name) {
-        return dao.findByName(name);
+
+//        return dao.findByName(name);
+        return Optional.empty();
     }
 
     @Transactional(readOnly = true)
     public List<TrainingType> findAll() {
-        return dao.findAll();
+
+//        return dao.findAll();
+        return null;
     }
 }
 

@@ -6,16 +6,17 @@ import org.springframework.stereotype.Component;
 
 import java.util.UUID;
 
-@Component
+//@Component
 @RequiredArgsConstructor
 public class TrainingSecurity {
 
-    private final TrainingService trainingService;
+//    private final TrainingService trainingService;
 
     public boolean isTrainerOwner(UUID trainingId, String username) {
-        return trainingService.findById(trainingId)
-                .map(t -> t.getTrainer().getUser().getUsername())
-                .filter(owner -> owner.equals(username))
-                .isPresent();
+//        return trainingService.findById(trainingId)
+//                .map(t -> t.getTrainer().getUser().getUsername())
+//                .filter(owner -> owner.equals(username))
+//                .isPresent();
+        return false;
     }
 }

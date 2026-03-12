@@ -13,21 +13,21 @@ import org.springframework.stereotype.Component;
 public class UserMetrics implements ApplicationListener<ApplicationReadyEvent> {
 
     private final MeterRegistry meterRegistry;
-    private final UserService userService;
+//    private final UserService userService;
 
     @Override
     public void onApplicationEvent(ApplicationReadyEvent event) {
 
-        Gauge.builder("gymcrm.users.total", () -> safeGet(() -> userService.findAll().size()))
-                .description("Total number of registered users")
-                .register(meterRegistry);
-
-        Gauge.builder("gymcrm.users.active", () -> safeGet(() ->
-                        userService.findAll().stream()
-                                .filter(u -> Boolean.TRUE.equals(u.getActive()))
-                                .count()))
-                .description("Number of active users")
-                .register(meterRegistry);
+//        Gauge.builder("gymcrm.users.total", () -> safeGet(() -> userService.findAll().size()))
+//                .description("Total number of registered users")
+//                .register(meterRegistry);
+//
+//        Gauge.builder("gymcrm.users.active", () -> safeGet(() ->
+//                        userService.findAll().stream()
+//                                .filter(u -> Boolean.TRUE.equals(u.getActive()))
+//                                .count()))
+//                .description("Number of active users")
+//                .register(meterRegistry);
     }
 
     private double safeGet(SupplierWithException<Number> supplier) {

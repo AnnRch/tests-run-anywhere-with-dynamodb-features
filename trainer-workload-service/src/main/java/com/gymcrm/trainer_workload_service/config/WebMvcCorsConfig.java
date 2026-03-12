@@ -22,8 +22,8 @@ public class WebMvcCorsConfig implements WebMvcConfigurer {
                 .maxAge(3600);
     }
 
-    @Bean
-    public CommandRepository commandRepository(MongoTemplate mongoTemplate, QueryRepository queryRepository) {
-        return new CommandRepositoryImpl(mongoTemplate, queryRepository);
-    }
+//    @Bean
+//    public CommandRepository commandRepository(MongoTemplate mongoTemplate, QueryRepository queryRepository) {
+//        return new CommandRepositoryImpl(mongoTemplate, queryRepository);
+//    }
 }

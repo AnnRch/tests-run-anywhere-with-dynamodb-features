@@ -33,8 +33,8 @@ import java.util.List;
 @Validated
 public class TrainerController {
 
-    private final GymFacade gymFacade;
-    private final TrainerService trainerService;
+//    private final GymFacade gymFacade;
+//    private final TrainerService trainerService;
 
     @Operation(summary = "Get Trainer Profile", description = "Returns Trainer profile information by username")
     @ApiResponses({
@@ -43,7 +43,8 @@ public class TrainerController {
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/profile")
     public TrainerProfileResponse getProfile() {
-        return gymFacade.getTrainerProfile(SecurityContextHolder.getContext().getAuthentication().getName());
+//        return gymFacade.getTrainerProfile(SecurityContextHolder.getContext().getAuthentication().getName());
+        return null;
     }
 
     @Operation(summary = "Update Trainer Profile", description = "Update trainer profile information")
@@ -56,7 +57,8 @@ public class TrainerController {
     public TrainerProfileUpdateResponse updateProfile(
             @Valid @RequestBody TrainerProfileUpdateRequest request
     ) {
-        return gymFacade.updateTrainerProfile(request);
+//        return gymFacade.updateTrainerProfile(request);
+        return null;
     }
 
     @Operation(
@@ -71,7 +73,8 @@ public class TrainerController {
     public List<TrainerShortResponse> getNotAssignedActiveTrainers(
             @RequestParam @NotBlank String username
     ) {
-        return gymFacade.getNotAssignedActiveTrainers(username);
+//        return gymFacade.getNotAssignedActiveTrainers(username);
+        return null;
     }
 
     @Operation(summary = "Get Trainer Trainings List",
@@ -87,7 +90,8 @@ public class TrainerController {
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate periodTo,
             @RequestParam(required = false) String traineeName
     ) {
-        return gymFacade.getTrainerTrainingsList(username, periodFrom, periodTo, traineeName);
+//        return gymFacade.getTrainerTrainingsList(username, periodFrom, periodTo, traineeName);
+        return null;
     }
 
     @Operation(summary = "Activate or Deactivate Trainer",
@@ -101,14 +105,15 @@ public class TrainerController {
     public void activateTrainer(
             @Valid @RequestBody TrainerActivationRequest request
     ) {
-        gymFacade.activateTrainer(request);
+//        gymFacade.activateTrainer(request);
     }
 
     @DeleteMapping("/{username}")
     public ResponseEntity<String> deleteTrainer(@PathVariable("username") String username){
-        gymFacade.deleteTrainerProfile(username);
-        return trainerService.findByUsername(username).isEmpty()
-                ? ResponseEntity.ok("Successful")
-                : ResponseEntity.badRequest().body("Failed");
+//        gymFacade.deleteTrainerProfile(username);
+//        return trainerService.findByUsername(username).isEmpty()
+//                ? ResponseEntity.ok("Successful")
+//                : ResponseEntity.badRequest().body("Failed");
+        return null;
     }
 }

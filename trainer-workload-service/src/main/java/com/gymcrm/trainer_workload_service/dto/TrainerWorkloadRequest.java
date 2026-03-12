@@ -1,5 +1,6 @@
 package com.gymcrm.trainer_workload_service.dto;
 
+import com.gymcrm.trainer_workload_service.dto.enums.ActionType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;

@@ -10,18 +10,19 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class ActiveUsersHealthIndicator implements HealthIndicator {
 
-    private final UserService userService;
+//    private final UserService userService;
 
     @Override
     public Health health() {
-        long activeUsers = userService.findAll().stream()
-                .filter(u -> Boolean.TRUE.equals(u.getActive()))
-                .count();
-
-        if (activeUsers > 0) {
-            return Health.up().withDetail("activeUsers", activeUsers).build();
-        } else {
-            return Health.down().withDetail("activeUsers", 0).build();
-        }
+//        long activeUsers = userService.findAll().stream()
+//                .filter(u -> Boolean.TRUE.equals(u.getActive()))
+//                .count();
+//
+//        if (activeUsers > 0) {
+//            return Health.up().withDetail("activeUsers", activeUsers).build();
+//        } else {
+//            return Health.down().withDetail("activeUsers", 0).build();
+//        }
+        return Health.up().build();
     }
 }
